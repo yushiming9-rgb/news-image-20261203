@@ -5,11 +5,11 @@ import { copyFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ENTRY_NAME = "The World in One Day — Thursday, 3 December 2026 (39 headlines, 7 sections, illustrated)";
+const ENTRY_NAME = "X";
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 console.log(`handing in entry: ${ENTRY_NAME}`);
-mkdirSync(join(out, 'x'), { recursive: true });
+mkdirSync(out, { recursive: true });
 copyFileSync(join(here, 'entry.png'), join(out, 'entry.png'));
 console.log('entry.png written to', join(out, 'entry.png'));
